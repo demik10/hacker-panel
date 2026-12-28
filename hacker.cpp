@@ -51,12 +51,6 @@ void progressBar(const string& label, int width = 30, int durationMs = 2000) {
 // --- SETTINGS ---
 // --- SETTINGS ---
 
-void hideMouseCursor() {
-#ifdef _WIN32
-    while (ShowCursor(FALSE) >= 0) {}
-#endif
-}
-
 void disableScrollbar() {
 #ifdef _WIN32
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -82,6 +76,8 @@ void setupFullscreenConsole() {
         SetWindowLongPtr(hwnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
         ShowWindow(hwnd, SW_MAXIMIZE);
     }
+#else
+    cout << CLEAR;
 #endif
 }
 
@@ -467,6 +463,453 @@ void fakeReboot() {
     cout << BRIGHT_GREEN << "Welcome back, " << userName << "!" << RESET << endl;
 }
 
+void tracerouteFull() {
+    cout << CYAN << "[TRACEROUTE] Full route trace to 10.0.0.42..." << RESET << endl;
+    vector<string> hops = {
+        "traceroute to 10.0.0.42, 30 hops max, 60 byte packets",
+        " 1  gateway (192.168.0.1)  1.112 ms",
+        " 2  isp-core-1 (10.0.0.1)  3.456 ms",
+        " 3  isp-core-2 (10.0.0.5)  4.001 ms",
+        " 4  backbone-1 (10.0.0.10)  5.432 ms",
+        " 5  backbone-2 (10.0.0.15)  6.789 ms",
+        " 6  edge-1 (10.0.0.20)  8.123 ms",
+        " 7  edge-2 (10.0.0.25)  9.345 ms",
+        " 8  internal-1 (10.0.0.30)  12.001 ms",
+        " 9  internal-2 (10.0.0.35)  13.456 ms",
+        "10  internal-3 (10.0.0.38)  13.789 ms",
+        "11  internal-4 (10.0.0.40)  14.001 ms",
+        "12  target (10.0.0.42)  14.999 ms",
+        "13  target-alt (10.0.0.43)  15.112 ms",
+        "14  target-2 (10.0.0.44)  15.456 ms",
+        "15  target-3 (10.0.0.45)  15.789 ms"
+    };
+    for (const string& h : hops) {
+        cout << BRIGHT_GREEN << h << RESET << endl;
+        this_thread::sleep_for(chrono::milliseconds(180));
+    }
+    progressBar("Hop discovery", 30, 1000);
+    progressBar("ICMP probes", 30, 1000);
+    progressBar("TTL analysis", 30, 1000);
+    progressBar("Route mapping", 30, 1000);
+    progressBar("Trace complete", 30, 1000);
+}
+
+void dnsEnum() {
+    cout << CYAN << "[DNS] Enumerating DNS records..." << RESET << endl;
+    vector<string> records = {
+        "A       target-local.net -> 10.0.0.42",
+        "AAAA    target-local.net -> fd00::42",
+        "MX      mail.target-local.net",
+        "NS      ns1.target-local.net",
+        "NS      ns2.target-local.net",
+        "TXT     v=spf1 include:_spf.target-local.net",
+        "CNAME   www.target-local.net",
+        "CNAME   api.target-local.net",
+        "CNAME   dev.target-local.net",
+        "CNAME   staging.target-local.net",
+        "SOA     ns1.target-local.net",
+        "SRV     _sip._tcp.target-local.net",
+        "PTR     42.0.0.10.in-addr.arpa",
+        "CAA     letsencrypt.org",
+        "DMARC   v=DMARC1; p=quarantine",
+        "DKIM    default._domainkey.target-local.net",
+        "SPF     v=spf1 ip4:10.0.0.0/24 ~all"
+    };
+    for (const string& r : records) {
+        cout << BRIGHT_GREEN << r << RESET << endl;
+        this_thread::sleep_for(chrono::milliseconds(150));
+    }
+    progressBar("Query A", 30, 900);
+    progressBar("Query AAAA", 30, 900);
+    progressBar("Query MX", 30, 900);
+    progressBar("Query TXT", 30, 900);
+    progressBar("Query CNAME", 30, 900);
+    progressBar("DNS enum done", 30, 900);
+}
+
+void subdomainScan() {
+    cout << CYAN << "[SUBDOMAIN] Brute-forcing subdomains..." << RESET << endl;
+    vector<string> subs = {
+        "www.target-local.net      [200 OK]",
+        "api.target-local.net      [200 OK]",
+        "admin.target-local.net    [403 Forbidden]",
+        "mail.target-local.net     [200 OK]",
+        "ftp.target-local.net      [closed]",
+        "dev.target-local.net      [200 OK]",
+        "staging.target-local.net  [401 Unauthorized]",
+        "test.target-local.net     [200 OK]",
+        "vpn.target-local.net      [200 OK]",
+        "git.target-local.net      [200 OK]",
+        "ci.target-local.net       [403 Forbidden]",
+        "db.target-local.net       [closed]",
+        "cdn.target-local.net      [200 OK]",
+        "backup.target-local.net   [200 OK]",
+        "portal.target-local.net   [200 OK]",
+        "auth.target-local.net     [200 OK]",
+        "sso.target-local.net      [302 Found]",
+        "static.target-local.net   [200 OK]",
+        "img.target-local.net      [200 OK]",
+        "beta.target-local.net     [401 Unauthorized]"
+    };
+    for (const string& s : subs) {
+        cout << BRIGHT_GREEN << s << RESET << endl;
+        this_thread::sleep_for(chrono::milliseconds(140));
+    }
+    progressBar("Wordlist load", 30, 900);
+    progressBar("DNS brute-force", 30, 1000);
+    progressBar("HTTP probes", 30, 1000);
+    progressBar("Status check", 30, 900);
+    progressBar("Subdomain scan done", 30, 900);
+}
+
+void bannerGrab() {
+    cout << CYAN << "[BANNER] Grabbing service banners..." << RESET << endl;
+    vector<string> banners = {
+        "21/tcp  FTP vsFTPd 3.0.5",
+        "22/tcp  SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13",
+        "23/tcp  Telnet closed",
+        "25/tcp  SMTP Postfix 3.6.4",
+        "53/tcp  DNS BIND 9.18.24",
+        "80/tcp  HTTP/1.1 200 OK Server: nginx/1.24.0",
+        "110/tcp POP3 Dovecot 2.3.19",
+        "143/tcp IMAP Dovecot 2.3.19",
+        "443/tcp HTTP/1.1 200 OK Server: nginx/1.24.0",
+        "445/tcp SMB closed",
+        "3306/tcp MySQL 8.0.36-0ubuntu0.22.04.1",
+        "3389/tcp RDP closed",
+        "8080/tcp HTTP/1.1 200 OK Server: Apache/2.4.58",
+        "8443/tcp HTTPS TLSv1.3 Certificate CN=target-local.net"
+    };
+    for (const string& b : banners) {
+        cout << BRIGHT_GREEN << b << RESET << endl;
+        this_thread::sleep_for(chrono::milliseconds(170));
+    }
+    progressBar("Port 22 probe", 30, 800);
+    progressBar("Port 80 probe", 30, 800);
+    progressBar("Port 443 probe", 30, 800);
+    progressBar("Port 3306 probe", 30, 800);
+    progressBar("Banner analysis", 30, 900);
+    progressBar("Banner grab done", 30, 800);
+}
+
+void sqlInjection() {
+    cout << RED << "[SQLI] Testing SQL injection points..." << RESET << endl;
+    vector<string> steps = {
+        "Testing parameter id=1...",
+        "Response: normal",
+        "Testing id=1'...",
+        "Response: SQL syntax error",
+        "Testing id=1' OR '1'='1...",
+        "Response: login bypassed",
+        "Testing UNION SELECT...",
+        "Response: 5 columns found",
+        "Testing ORDER BY 5...",
+        "Response: valid",
+        "Testing ORDER BY 6...",
+        "Response: error",
+        "Dumping database names...",
+        "Database: target_db",
+        "Dumping tables...",
+        "Tables: users, sessions, logs, settings",
+        "Dumping users...",
+        "admin:$2y$10$...",
+        "Dumping password hashes...",
+        "4 hashes found",
+        "Extracting emails...",
+        "12 emails found",
+        "Extracting tokens...",
+        "3 tokens found",
+        "Exploit complete."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(80));
+    }
+    progressBar("Payload test", 30, 900);
+    progressBar("Union select", 30, 900);
+    progressBar("DB dump", 30, 1000);
+    progressBar("Hash extract", 30, 900);
+    progressBar("SQLi done", 30, 900);
+}
+
+void xssPayload() {
+    cout << RED << "[XSS] Injecting XSS payload..." << RESET << endl;
+    vector<string> steps = {
+        "Testing <script>alert(1)</script>...",
+        "Response: filtered",
+        "Testing <img src=x onerror=alert(1)>...",
+        "Response: accepted",
+        "Testing <svg onload=alert(1)>...",
+        "Response: accepted",
+        "Testing document.cookie...",
+        "Cookie captured: session=...",
+        "Testing localStorage...",
+        "Token captured: jwt=...",
+        "Testing sessionStorage...",
+        "Data captured: user=admin",
+        "Testing DOM manipulation...",
+        "DOM injected",
+        "Testing keylogger payload...",
+        "Keystrokes captured",
+        "Testing redirect...",
+        "Redirect to evil page",
+        "Payload delivered.",
+        "XSS confirmed."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(90));
+    }
+    progressBar("Filter bypass", 30, 900);
+    progressBar("Cookie steal", 30, 900);
+    progressBar("Token steal", 30, 900);
+    progressBar("DOM test", 30, 800);
+    progressBar("XSS done", 30, 800);
+}
+
+void reverseShell() {
+    cout << RED << "[SHELL] Establishing reverse shell..." << RESET << endl;
+    vector<string> steps = {
+        "Starting listener on 0.0.0.0:4444...",
+        "Generating payload...",
+        "Encoding payload (base64)...",
+        "Delivering payload...",
+        "Waiting for connection...",
+        "Connection received from 10.0.0.42",
+        "Upgrading shell to TTY...",
+        "Shell stable.",
+        "Checking privileges...",
+        "Current user: www-data",
+        "Enumerating system...",
+        "OS: Ubuntu 22.04",
+        "Kernel: 5.15.0",
+        "Installing persistence...",
+        "Cron job added",
+        "SSH key added",
+        "Welcome to root shell."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+    progressBar("Listener", 30, 800);
+    progressBar("Payload", 30, 800);
+    progressBar("Delivery", 30, 900);
+    progressBar("Shell upgrade", 30, 900);
+    progressBar("Stabilize", 30, 800);
+    progressBar("Shell ready", 30, 800);
+}
+
+void privilegeEscalation() {
+    cout << RED << "[PRIVESC] Attempting privilege escalation..." << RESET << endl;
+    vector<string> steps = {
+        "Checking current user: www-data",
+        "Listing SUID binaries...",
+        "Found: /usr/bin/sudo, /usr/bin/passwd, /usr/bin/find",
+        "Testing sudo -l...",
+        "No password required for /bin/bash",
+        "Checking kernel version...",
+        "Kernel 5.15.0 vulnerable to Dirty Pipe",
+        "Trying Dirty Pipe exploit...",
+        "Compiling exploit...",
+        "Running exploit...",
+        "Escalating...",
+        "Root shell obtained.",
+        "UID=0(root) GID=0(root)",
+        "Disabling SELinux...",
+        "Removing AppArmor...",
+        "Cleaning traces..."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(95));
+    }
+    progressBar("SUID scan", 30, 800);
+    progressBar("Sudo check", 30, 800);
+    progressBar("Kernel check", 30, 800);
+    progressBar("Exploit", 30, 1000);
+    progressBar("Root check", 30, 800);
+}
+
+void socialEngineering() {
+    cout << CYAN << "[OSINT] Gathering social engineering intel..." << RESET << endl;
+    vector<string> lines = {
+        "Target: admin@target-local.net",
+        "Social profiles found: LinkedIn, GitHub, Telegram",
+        "Leaked password: from breach 2023",
+        "Email pattern: first.last@target-local.net",
+        "Phone number: +7 *** *** ** **",
+        "Favorite pet: likely used in passwords",
+        "Recent vacation: disclosed on Instagram",
+        "Company structure: 3 admins, 12 devs",
+        "Open positions: DevOps Engineer",
+        "Domain registered: 2020-01-01",
+        "Registrar: HACKER CORP",
+        "DNS records: 12 found",
+        "SSL certificate: self-signed",
+        "GitHub leaks: 2 repos found",
+        "OSINT complete."
+    };
+    for (const string& l : lines) {
+        typeText(l, 11);
+        this_thread::sleep_for(chrono::milliseconds(95));
+    }
+    progressBar("Email recon", 30, 800);
+    progressBar("Social recon", 30, 800);
+    progressBar("Breach check", 30, 800);
+    progressBar("Pattern build", 30, 800);
+    progressBar("OSINT done", 30, 800);
+}
+
+void phishingSim() {
+    cout << RED << "[PHISH] Generating phishing campaign..." << RESET << endl;
+    vector<string> steps = {
+        "Cloning login page...",
+        "Cloned: https://target-local.net/login",
+        "Generating tracking link...",
+        "Link: http://target-local.net.auth-check.io",
+        "Writing email template...",
+        "Sending to 12 targets...",
+        "Waiting for credentials...",
+        "2 credentials captured.",
+        "Sending follow-up...",
+        "3 more clicks tracked",
+        "Campaign complete."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+    progressBar("Clone page", 30, 800);
+    progressBar("Tracking link", 30, 800);
+    progressBar("Mail template", 30, 800);
+    progressBar("Send mails", 30, 1000);
+    progressBar("Capture creds", 30, 900);
+}
+
+void hashCrack() {
+    cout << RED << "[HASH] Cracking hashes..." << RESET << endl;
+    vector<string> hashes = {
+        "5f4dcc3b5aa765d61d8327deb882cf99 -> password",
+        "e10adc3949ba59abbe56e057f20f883e -> 123456",
+        "25d55ad283aa400af464c76d713c07ad -> 12345678",
+        "21232f297a57a5a743894a0e4a801fc3 -> admin",
+        "827ccb0eea8a706c4c34a16891f84e7b -> 12345",
+        "5f4dcc3b5aa765d61d8327deb882cf99 -> password",
+        "d8578edf8458ce06fbc5bb76a58c5ca4 -> qwerty",
+        "482c811da5d5b4bc6d497ffa98491e38 -> password123"
+    };
+    for (const string& h : hashes) {
+        cout << BRIGHT_GREEN << h << RESET << endl;
+        this_thread::sleep_for(chrono::milliseconds(230));
+    }
+    progressBar("Load wordlist", 30, 800);
+    progressBar("MD5 crack", 30, 900);
+    progressBar("SHA1 crack", 30, 900);
+    progressBar("NTLM crack", 30, 900);
+    progressBar("Hash done", 30, 800);
+}
+
+void rsaCrack() {
+    cout << RED << "[RSA] Attempting RSA key recovery..." << RESET << endl;
+    vector<string> steps = {
+        "Reading public key...",
+        "Extracting modulus N and exponent e...",
+        "Factoring N with Fermat method...",
+        "Factors found: p, q",
+        "Computing private exponent d...",
+        "Reconstructing private key...",
+        "Testing decryption...",
+        "Private key recovered.",
+        "RSA broken."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+    progressBar("Extract key", 30, 800);
+    progressBar("Factor N", 30, 1000);
+    progressBar("Calc d", 30, 800);
+    progressBar("Rebuild key", 30, 800);
+    progressBar("Test decrypt", 30, 800);
+    progressBar("RSA done", 30, 800);
+}
+
+void portKnock() {
+    cout << CYAN << "[KNOCK] Sending port knock sequence..." << RESET << endl;
+    vector<int> ports = {7000, 8000, 9000, 7000};
+    for (int p : ports) {
+        cout << BRIGHT_GREEN << "[KNOCK] Sending knock to port " << p << "..." << RESET << endl;
+        this_thread::sleep_for(chrono::milliseconds(260));
+    }
+    cout << GREEN << "Port knocked. Hidden service opened on 1337." << RESET << endl;
+    progressBar("Knock 7000", 30, 700);
+    progressBar("Knock 8000", 30, 700);
+    progressBar("Knock 9000", 30, 700);
+    progressBar("Knock 7000", 30, 700);
+    progressBar("Open service", 30, 700);
+}
+
+void logWipe() {
+    cout << RED << "[WIPE] Wiping forensic traces..." << RESET << endl;
+    vector<string> steps = {
+        "Clearing /var/log/auth.log...",
+        "Clearing /var/log/syslog...",
+        "Clearing /var/log/kern.log...",
+        "Clearing bash history...",
+        "Clearing last log...",
+        "Clearing wtmp...",
+        "Clearing journald logs...",
+        "Clearing cron logs...",
+        "Clearing web server logs...",
+        "Overwriting free disk space...",
+        "Syncing disk...",
+        "Traces wiped."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(95));
+    }
+    progressBar("Auth logs", 30, 800);
+    progressBar("Syslog", 30, 800);
+    progressBar("History", 30, 800);
+    progressBar("Journald", 30, 800);
+    progressBar("Disk wipe", 30, 1000);
+}
+
+void firewallBypass() {
+    cout << RED << "[FW] Bypassing firewall..." << RESET << endl;
+    vector<string> steps = {
+        "Fingerprinting firewall...",
+        "Detected: iptables + fail2ban",
+        "Testing fragmentation...",
+        "Testing source routing...",
+        "Testing decoy packets...",
+        "Finding open port 443...",
+        "Testing DNS tunneling...",
+        "Testing ICMP tunneling...",
+        "Tunneling traffic over HTTPS...",
+        "Firewall bypassed."
+    };
+    for (const string& s : steps) {
+        cout << YELLOW << "[*] " << RESET;
+        typeText(s, 10);
+        this_thread::sleep_for(chrono::milliseconds(100));
+    }
+    progressBar("Fingerprint", 30, 800);
+    progressBar("Fragmentation", 30, 800);
+    progressBar("Source route", 30, 800);
+    progressBar("Decoys", 30, 800);
+    progressBar("Tunnel", 30, 900);
+}
+
 void showHelp() {
     cout << YELLOW << "Available commands:" << RESET << endl;
     cout << GREEN << "  help      - show this help" << RESET << endl;
@@ -485,6 +928,21 @@ void showHelp() {
     cout << GREEN << "  reboot    - reboot" << RESET << endl;
     cout << GREEN << "  clear     - clear screen" << RESET << endl;
     cout << GREEN << "  exit      - exit terminal" << RESET << endl;
+    cout << GREEN << "  traceroute - full route trace" << RESET << endl;
+    cout << GREEN << "  dns       - DNS enumeration" << RESET << endl;
+    cout << GREEN << "  subdomain - subdomain scan" << RESET << endl;
+    cout << GREEN << "  banner    - grab service banners" << RESET << endl;
+    cout << GREEN << "  sqli      - SQL injection" << RESET << endl;
+    cout << GREEN << "  xss       - XSS injection" << RESET << endl;
+    cout << GREEN << "  shell     - reverse shell" << RESET << endl;
+    cout << GREEN << "  privesc   - privilege escalation" << RESET << endl;
+    cout << GREEN << "  osint     - social engineering intel" << RESET << endl;
+    cout << GREEN << "  phishing  - phishing campaign" << RESET << endl;
+    cout << GREEN << "  hash      - hash cracking" << RESET << endl;
+    cout << GREEN << "  rsa       - RSA key recovery" << RESET << endl;
+    cout << GREEN << "  knock     - port knocking" << RESET << endl;
+    cout << GREEN << "  wipe      - wipe forensic traces" << RESET << endl;
+    cout << GREEN << "  fw        - firewall bypass" << RESET << endl;
 }
 
 // --- MAIN ---
@@ -501,6 +959,8 @@ int main() {
         SetConsoleOutputCP(CP_UTF8);
 
         disableScrollbar();
+    #else
+        setlocale(LC_ALL, "");
     #endif
 
     cout << CLEAR;
@@ -519,30 +979,33 @@ int main() {
         } else if (cmd == "hack") {
             cout << RED << "Target acquired. Starting sequence..." << RESET << endl;
             hackStages();
-        } else if (cmd == "wifi") {
-            wifiScan();
-        } else if (cmd == "trace") {
-            traceRoute();
-        } else if (cmd == "ping") {
-            pingTarget();
-        } else if (cmd == "whois") {
-            whoisLookup();
-        } else if (cmd == "crack") {
-            crackPassword();
-        } else if (cmd == "sniff") {
-            sniffPackets();
-        } else if (cmd == "ddos") {
-            ddosSim();
-        } else if (cmd == "nmap") {
-            nmapScan();
-        } else if (cmd == "exploit") {
-            exploitTarget();
-        } else if (cmd == "keylogger") {
-            keyloggerSim();
-        } else if (cmd == "reboot") {
-            fakeReboot();
-        } else if (cmd == "clear") {
-            cout << CLEAR;
+        } else if (cmd == "wifi") { wifiScan(); }
+        else if (cmd == "trace") { traceRoute(); }
+        else if (cmd == "ping") { pingTarget(); }
+        else if (cmd == "whois") { whoisLookup(); }
+        else if (cmd == "crack") { crackPassword(); }
+        else if (cmd == "sniff") { sniffPackets(); }
+        else if (cmd == "ddos") { ddosSim(); }
+        else if (cmd == "nmap") { nmapScan(); }
+        else if (cmd == "exploit") { exploitTarget(); }
+        else if (cmd == "keylogger") { keyloggerSim(); }
+        else if (cmd == "reboot") { fakeReboot(); }
+        else if (cmd == "traceroute") { tracerouteFull(); }
+        else if (cmd == "dns") { dnsEnum(); }
+        else if (cmd == "subdomain") { subdomainScan(); }
+        else if (cmd == "banner") { bannerGrab(); }
+        else if (cmd == "sqli") { sqlInjection(); }
+        else if (cmd == "xss") { xssPayload(); }
+        else if (cmd == "shell") { reverseShell(); }
+        else if (cmd == "privesc") { privilegeEscalation(); }
+        else if (cmd == "osint") { socialEngineering(); }
+        else if (cmd == "phishing") { phishingSim(); }
+        else if (cmd == "hash") { hashCrack(); }
+        else if (cmd == "rsa") { rsaCrack(); }
+        else if (cmd == "knock") { portKnock(); }
+        else if (cmd == "wipe") { logWipe(); }
+        else if (cmd == "fw") { firewallBypass(); }
+        else if (cmd == "clear") { cout << CLEAR;
         } else if (cmd == "exit") {
             break;
         } else {
